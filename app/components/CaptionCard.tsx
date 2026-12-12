@@ -31,7 +31,7 @@ export default function CaptionCard({
         >
             <header className="rule-notice-header">
                 <span>Rule {String(rank).padStart(2, "0")}</span>
-                {isTop && <span className="leading-rule">Most confirmed</span>}
+                {isTop && (canVote || voteScore > 0) && <span className="leading-rule">Most confirmed</span>}
             </header>
             <p className="rule-copy">{text}</p>
             <footer className="rule-notice-footer">

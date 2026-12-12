@@ -62,6 +62,7 @@ export default function VoteButton({
                 className={hasVoted ? "vote-button voted" : "vote-button"}
                 type="button"
                 disabled={isVoting}
+                data-has-votes={score > 0}
                 onClick={vote}
                 aria-label={hasVoted ? `Undo canon vote. ${score} votes` : `Make canon. ${score} votes`}
             >

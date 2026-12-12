@@ -125,29 +125,31 @@ export default async function Home({ searchParams }: HomePageProps) {
                             <span className="poster-tear poster-tear-two" aria-hidden="true" />
                         </article>
 
-                        <figure className="wall-photo">
-                            <div
-                                className="wall-photo-frame"
-                                style={{ position: "relative", aspectRatio: "4 / 3" }}
-                            >
-                                <Image
-                                    className="incident-photo"
-                                    src={visual.image}
-                                    alt={visual.imageAlt}
-                                    fill
-                                    priority
-                                    sizes="(max-width: 760px) 92vw, 42vw"
-                                    style={{
-                                        objectPosition: visual.imagePosition,
-                                        "--mobile-object-position": visual.mobileImagePosition,
-                                    } as CSSProperties}
-                                />
-                            </div>
-                            <figcaption>
-                                <span>{visual.routeLabel}</span>
-                                <span>{challenge.time}</span>
-                            </figcaption>
-                        </figure>
+                        <div className="wall-photo-group">
+                            <figure className="wall-photo">
+                                <div
+                                    className="wall-photo-frame"
+                                    style={{ position: "relative", aspectRatio: "4 / 3" }}
+                                >
+                                    <Image
+                                        className="incident-photo"
+                                        src={visual.image}
+                                        alt={visual.imageAlt}
+                                        fill
+                                        priority
+                                        sizes="(max-width: 760px) 92vw, 42vw"
+                                        style={{
+                                            objectPosition: visual.imagePosition,
+                                            "--mobile-object-position": visual.mobileImagePosition,
+                                        } as CSSProperties}
+                                    />
+                                </div>
+                                <figcaption>
+                                    <span>{visual.routeLabel}</span>
+                                    <span>{challenge.time}</span>
+                                </figcaption>
+                            </figure>
+                        </div>
                     </section>
 
                     {!user && (

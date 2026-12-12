@@ -7,6 +7,7 @@ import SiteHeader from "@/app/components/SiteHeader";
 import SubmissionComposer from "@/app/components/SubmissionComposer";
 import { extractSeedFromGenerationPrompt, getTonightChallenge } from "@/lib/challenges";
 import { getSceneVisual } from "@/lib/scene-visuals";
+import { SCENE_INSPIRATION } from "@/lib/scene-inspiration";
 import { createClient } from "@/lib/supabase/server";
 import { getUserFirstName } from "@/lib/user-name";
 
@@ -63,7 +64,7 @@ export default async function WritePage() {
 
             <main className="found-writing-main">
                 <article className="supplemental-file">
-                    <span className="supplemental-tab">TONIGHT · {challenge.date.replaceAll("-", ".")}</span>
+                    <span className="supplemental-tab">TONIGHT · {challenge.date.replaceAll("-", ".")} · FICTIONAL INCIDENT</span>
 
                     <header className="supplemental-heading">
                         <div>
@@ -93,6 +94,7 @@ export default async function WritePage() {
                     <section className="found-writing-workspace" aria-label="Warning entry form">
                         <SubmissionComposer
                             initialDraft={initialDraft}
+                            inspiration={SCENE_INSPIRATION[challenge.id]}
                             isAuthenticated
                             returnToWallHref="/#tonights-wall"
                             showIntro={false}

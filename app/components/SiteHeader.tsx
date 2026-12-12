@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import GoogleSignInButton from "./GoogleSignInButton";
+import HowToPlay from "./HowToPlay";
 import SignOutButton from "./SignOutButton";
 
 type SiteHeaderProps = {
@@ -14,13 +15,22 @@ export default function SiteHeader({
     currentPage,
     accountName,
 }: SiteHeaderProps) {
+    const brand = (
+        <Link className="site-brand" href="/" aria-label="NYC After Dark home">
+            <span className="site-brand-city" aria-hidden="true">NYC</span>
+            <span className="site-brand-name">AFTER DARK</span>
+        </Link>
+    );
+
     return (
         <>
             <header className="site-header">
-                <Link className="site-brand" href="/" aria-label="NYC After Dark home">
-                    <span className="site-brand-city" aria-hidden="true">NYC</span>
-                    <span className="site-brand-name">AFTER DARK</span>
-                </Link>
+                {currentPage === "tonight" ? (
+                    <div className="site-brand-group">
+                        {brand}
+                        <HowToPlay />
+                    </div>
+                ) : brand}
 
                 <nav className="site-nav" aria-label="Main navigation">
                     <Link

@@ -13,6 +13,7 @@ type Draft = {
 
 type SubmissionComposerProps = {
     initialDraft?: Draft | null;
+    inspiration?: readonly [string, string];
     isAuthenticated: boolean;
     returnToWallHref?: string;
     showIntro?: boolean;
@@ -23,13 +24,9 @@ const MAX_SEED_LENGTH = 180;
 const MAX_NOTICE_LENGTH = 900;
 const SAVED_SEED_KEY = "nyc-after-dark-rule-seed";
 
-const SEED_EXAMPLES = [
-    "Do not answer if someone calls your name from an empty room.",
-    "Leave before the lights switch off for the third time.",
-];
-
 export default function SubmissionComposer({
     initialDraft = null,
+    inspiration,
     isAuthenticated,
     returnToWallHref = "/#tonights-wall",
     showIntro = true,
@@ -191,23 +188,21 @@ export default function SubmissionComposer({
                                 minLength={MIN_SEED_LENGTH}
                                 maxLength={MAX_SEED_LENGTH}
                                 required
-                                placeholder="e.g. If the conductor says your name, do not answer..."
+                                placeholder="Start with one action to take…"
                                 value={seed}
                                 onChange={(event) => updateSeed(event.target.value)}
-                                aria-describedby="rule-seed-help rule-seed-count"
+                                aria-describedby={inspiration ? "rule-seed-help rule-seed-count" : "rule-seed-count"}
                             />
-                            <div className="seed-help" id="rule-seed-help">
-                                <span>Try an example:</span>
-                                {SEED_EXAMPLES.map((example) => (
-                                    <button
-                                        key={example}
-                                        type="button"
-                                        onClick={() => updateSeed(example)}
-                                    >
-                                        {example}
-                                    </button>
-                                ))}
-                            </div>
+                            {inspiration && (
+                                <div className="seed-help" id="rule-seed-help">
+                                    <span>Need Inspiration?</span>
+                                    {inspiration.map((idea) => (
+                                        <button key={idea} type="button" onClick={() => updateSeed(idea)}>
+                                            {idea}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                             <div className="seed-input-footer">
                                 <span id="rule-seed-count">{seed.length} / {MAX_SEED_LENGTH}</span>
                             </div>

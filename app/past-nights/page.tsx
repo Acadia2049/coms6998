@@ -51,7 +51,7 @@ export default async function PastNightsPage() {
                         <span className="archive-eyebrow">Previous 07 nights</span>
                         <h1>Past <em>Nights</em></h1>
                         <p>
-                            The last seven scenes, with the warnings people voted to keep.
+                            The last seven fictional incidents and their archived warnings.
                         </p>
                     </div>
                 </header>
@@ -127,13 +127,16 @@ export default async function PastNightsPage() {
 
                                     {rules.length ? (
                                         <ol className="archive-notice-list">
-                                            {rules.map((rule, index) => (
-                                                <li key={rule.id}>
-                                                    <span>{index === 0 ? "TOP" : `0${index + 1}`}</span>
-                                                    <p>{rule.text}</p>
-                                                    <small>{rule.vote_score} {rule.vote_score === 1 ? "vote" : "votes"}</small>
-                                                </li>
-                                            ))}
+                                            {rules.map((rule, index) => {
+                                                const isTop = index === 0 && rule.vote_score > 0;
+                                                return (
+                                                    <li key={rule.id} className={isTop ? "is-top" : undefined}>
+                                                        <span>{isTop ? "TOP" : `0${index + 1}`}</span>
+                                                        <p>{rule.text}</p>
+                                                        <small>{rule.vote_score} {rule.vote_score === 1 ? "vote" : "votes"}</small>
+                                                    </li>
+                                                );
+                                            })}
                                         </ol>
                                     ) : (
                                         <div className="archive-no-notices">
@@ -145,6 +148,7 @@ export default async function PastNightsPage() {
                         })}
                     </div>
                 )}
+                <p className="archive-sample-note">Includes sample warnings.</p>
             </main>
 
             <SiteFooter />
